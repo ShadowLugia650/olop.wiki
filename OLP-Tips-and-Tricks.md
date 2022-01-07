@@ -9,22 +9,33 @@ Sometimes, the following is also applicable for defining local variables:
 
 ### Importing a module:
 One time use:
-`__import__("module").function(*args)` or `__import__("module").attribute`
+```py
+__import__("module").function(*args)
+```
+or
+```py
+__import__("module").attribute
+```
 
 Multi-use:
-`globals().update(module = __import__("module"))`, then use the module normally: `module.function(*args)` and `module.attribute`
+```py
+globals().update(module = __import__("module"))
+```
+Then use the module normally: `module.function(*args)` and `module.attribute`
 
 ### While loop:
 I spent a few weeks thinking about how to implement a while loop in one line, and my best implementation is currently in 
-`__import__("olp").primitives["while"]`
+```py
+__import__("olp").primitives["while"]
+```
 
 ### Functions:
 Since standard python functions require multiple lines, you instead need to work with lambdas. 
-```
+```py
 globals().update(foo = lambda a: globals().update(b = a * 3) or (b if b % 4 else 5))
 ```
 would be equivalent to
-```
+```py
 b = 0
 def foo(a):
     global b
@@ -41,16 +52,49 @@ Due to the way Python—and most other programming languages—parse boolean sta
 
 You could also separate different clauses with `and` and ensure each clause evaluates to something other than `None` or `False`.
 For Example:
-```
+```py
 globals().update(a = 1) or print(a)
 ```
 prints '1', since `globals().update()` always returns `None`, but
-```
+```py
 [globals().update(a = i) for i in range(10)] or print(a)
 ```
 will not print '9', since the first clause returns [None, None, ..., None], which python considers a valid "true" clause.
 
 Note: you can get around this by using:
-```
+```py
 [globals().update(a = i) for i in range(10)][0] or print(a)
+```
+
+### Classes and Object Oriented Programming
+I personally am not a big fan of OOP, but I have added some inheritance functionality to `olp.primitives`.
+
+The best way I can think of for writing classes would be using dictionaries. (Lines separated for readability.)
+```py
+globals().update(olp = __import__("olp")) or \
+globals().update(MyClass = {"default_attr": "default_value"}) or \
+globals().update(class_instance = {
+    "superclass": MyClass, 
+    "__init__": lambda self: globals().update(tmp = olp.primitives["inherit"](self)) or \
+        self.update({"subclass_attr": 0}) or \
+        tmp
+}) or \
+class_instance["__init__"](class_instance) or \
+print(class_instance["subclass_attr"], class_instance("default_attr"))
+```
+would be equivalent to
+```py
+import olp
+class MyClass:
+    def __init__(self):
+        self.default_attr = "default_value"
+
+class UnwrittenSubclass(MyClass):
+    # This is the class that class_instance is an instance of
+    def __init__(self):
+        MyClass.__init__(self)
+        self.subclass_attr = 0
+
+class_instance = UnwrittenSubclass()
+print(class_instance.subclass_attr, class_instance.default_attr)
 ```
