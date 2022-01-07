@@ -11,4 +11,4 @@ I took a 200s (Freshman) level python course and I was bored out of my mind so I
 Yes, but that's boring, and if you're just going to do that, there's no point doing it in one line. This is also one of the reasons I did this in python and not C or Java.
 
 ## Is OLP viable for anything other than fun?
-No, not really. It's slower, less efficient, and less reliable than standard python due to the use of global variables and some of the primitives, and python is already a slow language. The lack of readability doesn't help either.
+No, not really. It's slower, less efficient, and less reliable than standard python due to the use of global variables and some of the primitives, and python is already a slow language. The lack of readability and difficulty of debugging don't help either.
