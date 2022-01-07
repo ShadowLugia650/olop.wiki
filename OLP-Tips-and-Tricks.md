@@ -189,3 +189,16 @@ e.g.
 [globals().update(a = i) for i in range(10)] and print(a)
 ```
 will print '9'.
+
+### Using functions with return values
+If you're using a function with a return value where you are not actually using the return value you have two options:
+
+You can set the return value to a variable:
+```py
+globals().update(tmp = funcwithret())
+```
+
+Or you could `and` it with False
+```py
+(funcwithret() and False)
+```
