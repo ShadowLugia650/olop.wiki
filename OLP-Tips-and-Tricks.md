@@ -40,6 +40,11 @@ globals().update(module = __import__("module"))
 ```
 Then use the module normally: `module.function(*args)` and `module.attribute`
 
+From X import Y
+```py
+__import__("X", fromlist=("Y")).Y
+```
+
 ## Control Flow
 ### If statements
 Ternary operations in python don't allow elif or standalone if statements, so these can get long pretty fast.
@@ -104,7 +109,7 @@ for _ in range(10):
 #### While Loops
 I spent a few weeks thinking about how to implement a while loop in one line, and my best implementation is currently in [olp.py](https://github.com/ShadowLugia650/olop/tree/master/src/olp/olp.py)
 ```py
-__import__("olp").olp.primitives["while"](globals(), "a == b", "print(\"do_something()\")")
+__import__("olp", fromlist=("olp")).olp.primitives["while"](globals(), "a == b", "print(\"do_something()\")")
 ```
 is equivalent to
 ```py
@@ -138,7 +143,7 @@ The best way I can think of for writing classes would be using dictionaries. (Li
 globals().update(MyClass = {"default_attr": "default_value"}) or \
 globals().update(class_instance = {
     "superclass": MyClass, 
-    "__init__": lambda self: __import__("olp").olp.primitives["inherit"](self) or \
+    "__init__": lambda self: __import__("olp", fromlist=("olp")).olp.primitives["inherit"](self) or \
         self.update({"subclass_attr": 0})
 }) or \
 class_instance["__init__"](class_instance) or \
@@ -216,7 +221,7 @@ pip install olop-ShadowLugia650
 ```
 2. Import `olp`
 ```py
-globals().update(primitives = __import__("olp").olp.primitives)
+globals().update(primitives = __import__("olp", fromlist=("olp")).olp.primitives)
 ```
 then
 ```py
