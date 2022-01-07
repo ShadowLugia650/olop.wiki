@@ -213,3 +213,9 @@ then
 ```py
 primitives["while"](globals(), "a == b", "some_func()") 
 ```
+
+## Building with Pyinstaller
+If you attempt to build with Pyinstaller normally, it likely will not find the package imports, since Pyinstaller uses static analysis, and does not find calls to `__import__`. As such, you'll need to do 
+```
+pyinstaller YOUR_OLP_PROJECT --hidden-import IMPORT_1 --hidden-import IMPORT_2 ...
+```
