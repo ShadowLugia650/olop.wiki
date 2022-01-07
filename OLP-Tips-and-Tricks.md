@@ -23,15 +23,76 @@ globals().update(module = __import__("module"))
 ```
 Then use the module normally: `module.function(*args)` and `module.attribute`
 
-## Loops:
+## Control Flow:
+### If statements:
+Ternary operations in python don't allow elif or standalone if statements, so these can get long pretty fast.
+```py
+do_something() if a == b else False
+```
+is equivalent to 
+```py
+if a == b:
+    do_something()
+```
+
+and
+```py
+foo() if a == b else bar() if a == c else foobar()
+```
+is equivalent to
+```py
+if a == b:
+    foo()
+elif a == c:
+    bar()
+else:
+    foobar()
+```
+
+### Loops:
+#### For Loops:
 For loops are quite simple, and were the main reason I started doing OLP.
 ```py
 [do_something() for _ in range(10)]
 ```
+is equivalent to
+```py
+for _ in range(10):
+    do_something()
+```
 
+For loops with if statements may not work exactly how you expect, since 
+```py
+[do_something() for _ in range(10) if a == b]
+```
+is equivalent to
+```py
+for _ in range(10):
+    if a == b:
+        do_something()
+```
+but
+```py
+[foo() if a == b else bar() for _ in range(10)]
+```
+is equivalent to
+```py
+for _ in range(10):
+    if a == b:
+        foo()
+    else:
+        bar()
+```
+
+#### While Loops:
 I spent a few weeks thinking about how to implement a while loop in one line, and my best implementation is currently in [olp.py](https://github.com/ShadowLugia650/olop/blob/master/olp/olp.py)
 ```py
-__import__("olp").primitives["while"](globals(), "True", "print(\"while True loop\")")
+__import__("olp").primitives["while"](globals(), "True", "print(\"do_something()\")")
+```
+is equivalent to
+```py
+while True:
+    do_something()
 ```
 
 ## Functions:
