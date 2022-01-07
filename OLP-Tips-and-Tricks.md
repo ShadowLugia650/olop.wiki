@@ -3,13 +3,26 @@ Here are some tricks for implementing some standard functionality in OLP. I did 
 This can be helpful if you get stuck, but half the fun is solving how to do what you want to in one line!
 
 ## Setting a variable
-`globals().update(var = val)` is particularly useful.
+```py
+globals().update(var = val)
+``` 
+is particularly useful, and simply equivalent to
+```py
+var = val
+```
 
-However, `locals().update(var = val)` does not work, since modifying locals() does not modify local variables.
+However, 
+```py
+locals().update(var = val)
+``` 
+does not work, since modifying locals() does not modify local variables.
 
 Sometimes, the following is also applicable for defining local variables:
 
-`[var for var in [val]]` (e.g. `[a for a in [1]]` sets a=1 within the loop)
+```py
+[None for var in [val]]
+``` 
+(e.g. `[None for a in [1]]` sets `a=1` within the loop)
 
 ## Importing a module
 One time use:
