@@ -1,4 +1,4 @@
-### Setting a variable:
+## Setting a variable:
 `globals().update(var = val)` is particularly useful.
 
 However, `locals().update(var = val)` does not work, since modifying locals() does not modify local variables.
@@ -7,7 +7,7 @@ Sometimes, the following is also applicable for defining local variables:
 
 `[var for var in [val]]` (e.g. `[a for a in [1]]` sets a=1 within the loop)
 
-### Importing a module:
+## Importing a module:
 One time use:
 ```py
 __import__("module").function(*args)
@@ -23,13 +23,18 @@ globals().update(module = __import__("module"))
 ```
 Then use the module normally: `module.function(*args)` and `module.attribute`
 
-### While loop:
-I spent a few weeks thinking about how to implement a while loop in one line, and my best implementation is currently in 
+## Loops:
+For loops are quite simple, and were the main reason I started doing OLP.
 ```py
-__import__("olp").primitives["while"]
+[do_something() for _ in range(10)]
 ```
 
-### Functions:
+I spent a few weeks thinking about how to implement a while loop in one line, and my best implementation is currently in [olp.py](https://github.com/ShadowLugia650/olop/blob/master/olp/olp.py)
+```py
+__import__("olp").primitives["while"](globals(), "True", "print(\"while True loop\")")
+```
+
+## Functions:
 Since standard python functions require multiple lines, you instead need to work with lambdas. 
 ```py
 globals().update(foo = lambda a: globals().update(b = a * 3) or (b if b % 4 else 5))
@@ -46,27 +51,7 @@ def foo(a):
         return 5
 ```
 
-### Doing more than one thing:
-
-Due to the way Python—and most other programming languages—parse boolean statements, as long as each clause evaluates to `None` or `False`, the program will continue executing clauses. 
-
-You could also separate different clauses with `and` and ensure each clause evaluates to something other than `None` or `False`.
-For Example:
-```py
-globals().update(a = 1) or print(a)
-```
-prints '1', since `globals().update()` always returns `None`, but
-```py
-[globals().update(a = i) for i in range(10)] or print(a)
-```
-will not print '9', since the first clause returns [None, None, ..., None], which python considers a valid "true" clause.
-
-Note: you can get around this by using:
-```py
-[globals().update(a = i) for i in range(10)][0] or print(a)
-```
-
-### Classes and Object Oriented Programming
+## Classes and Object Oriented Programming
 I personally am not a big fan of OOP, but I have added some inheritance functionality to `olp.primitives`.
 
 The best way I can think of for writing classes would be using dictionaries. (Lines separated for readability.)
@@ -98,3 +83,30 @@ class UnwrittenSubclass(MyClass):
 class_instance = UnwrittenSubclass()
 print(class_instance.subclass_attr, class_instance.default_attr)
 ```
+
+## Doing more than one thing:
+
+Due to the way Python—and most other programming languages—parse boolean statements, as long as each clause evaluates to `None` or `False`, the program will continue executing clauses. 
+
+For Example:
+```py
+globals().update(a = 1) or print(a)
+```
+prints '1', since `globals().update()` always returns `None`, but
+```py
+[globals().update(a = i) for i in range(10)] or print(a)
+```
+will not print '9', since the first clause returns [None, None, ..., None], which python considers a valid "true" clause.
+
+Note: you can get around this by using:
+```py
+[globals().update(a = i) for i in range(10)][0] or print(a)
+```
+
+You could also separate different clauses with `and` and ensure each clause evaluates to something other than `None` or `False`. 
+
+e.g.
+```py
+[globals().update(a = i) for i in range(10)] and print(a)
+```
+will print '9'.
