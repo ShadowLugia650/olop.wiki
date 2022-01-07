@@ -7,7 +7,7 @@ Check out [this page](https://github.com/ShadowLugia650/olop/wiki/OLP-Tips-and-T
 ## How did you come up with OLP?
 I took a 200s (Freshman) level python course and I was bored out of my mind so I did every project on one line :)
 
-## Can't you just use `exec` and `eval` with ';'?
+## Can't you just use `exec` and `eval` with ';' or '\n'?
 Yes, but that's boring, and if you're just going to do that, there's no point doing it in one line. This is also one of the reasons I did this in python and not C or Java.
 
 ## Is OLP viable for anything other than fun?
