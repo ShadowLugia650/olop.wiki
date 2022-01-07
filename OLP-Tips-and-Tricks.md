@@ -160,6 +160,14 @@ class_instance = UnwrittenSubclass()
 print(class_instance.subclass_attr, class_instance.default_attr)
 ```
 
+## Recursion
+Since variables can only be used globally, recursion is particularly challenging. You may be able to use a global dictionary and track recursive call numbers, allowing you to access variables from within each recursive call:
+```py
+globals().update(r_dict = {}) or globals().update(r_func = lambda a, r: r_dict.update({str(r):a}) or (a + r_func(a-1, r+1) if a > 0 else 0))
+```
+so
+`r_func(5, 0)` returns `15`, and updates `r_dict` to `{'0': 5, '1': 4, '2': 3, '3': 2, '4': 1, '5': 0}`
+
 ## Doing more than one thing
 
 Due to the way Python—and most other programming languages—parse boolean statements, as long as each clause evaluates to `None` or `False`, the program will continue executing clauses separated by `or`. 
