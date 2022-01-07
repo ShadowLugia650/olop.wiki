@@ -1,3 +1,5 @@
+Here are some ideas for how to implement some standard functionality in OLP. But half the fun is solving how to do what you want to in one line!
+
 ## Setting a variable
 `globals().update(var = val)` is particularly useful.
 
