@@ -104,7 +104,7 @@ for _ in range(10):
 #### While Loops
 I spent a few weeks thinking about how to implement a while loop in one line, and my best implementation is currently in [olp.py](https://github.com/ShadowLugia650/olop/tree/master/src/olp/olp.py)
 ```py
-__import__("olp").primitives["while"](globals(), "a == b", "print(\"do_something()\")")
+__import__("olp").olp.primitives["while"](globals(), "a == b", "print(\"do_something()\")")
 ```
 is equivalent to
 ```py
@@ -135,20 +135,17 @@ I personally am not a big fan of OOP, but I have added some inheritance function
 
 The best way I can think of for writing classes would be using dictionaries. (Lines separated for readability.)
 ```py
-globals().update(olp = __import__("olp")) or \
 globals().update(MyClass = {"default_attr": "default_value"}) or \
 globals().update(class_instance = {
     "superclass": MyClass, 
-    "__init__": lambda self: globals().update(tmp = olp.primitives["inherit"](self)) or \
-        self.update({"subclass_attr": 0}) or \
-        tmp
+    "__init__": lambda self: __import__("olp").olp.primitives["inherit"](self) or \
+        self.update({"subclass_attr": 0})
 }) or \
 class_instance["__init__"](class_instance) or \
 print(class_instance["subclass_attr"], class_instance("default_attr"))
 ```
 would be equivalent to
 ```py
-import olp
 class MyClass:
     def __init__(self):
         self.default_attr = "default_value"
@@ -201,4 +198,18 @@ globals().update(tmp = funcwithret())
 Or you could `and` it with False
 ```py
 (funcwithret() and False)
+```
+
+## Using my OLP Primitives
+1. Install OLP
+```
+pip install olop-ShadowLugia650
+```
+2. Import `olp`
+```py
+globals().update(primitives = __import__("olp").olp.primitives)
+```
+then
+```py
+primitives["while"](globals(), "a == b", "some_func()") 
 ```
