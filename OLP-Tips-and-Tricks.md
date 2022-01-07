@@ -102,7 +102,7 @@ for _ in range(10):
 ```
 
 #### While Loops
-I spent a few weeks thinking about how to implement a while loop in one line, and my best implementation is currently in [olp.py](https://github.com/ShadowLugia650/olop/blob/master/olp/olp.py)
+I spent a few weeks thinking about how to implement a while loop in one line, and my best implementation is currently in [olp.py](https://github.com/ShadowLugia650/olop/tree/master/src/olp/olp.py)
 ```py
 __import__("olp").primitives["while"](globals(), "a == b", "print(\"do_something()\")")
 ```
