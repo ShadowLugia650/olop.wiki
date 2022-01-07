@@ -87,18 +87,19 @@ for _ in range(10):
 #### While Loops:
 I spent a few weeks thinking about how to implement a while loop in one line, and my best implementation is currently in [olp.py](https://github.com/ShadowLugia650/olop/blob/master/olp/olp.py)
 ```py
-__import__("olp").primitives["while"](globals(), "True", "print(\"do_something()\")")
+__import__("olp").primitives["while"](globals(), "a == b", "print(\"do_something()\")")
 ```
 is equivalent to
 ```py
-while True:
+while a == b:
     do_something()
 ```
 
 ## Functions:
-Since standard python functions require multiple lines, you instead need to work with lambdas. 
+Since standard python functions require multiple lines, we instead need to work with lambdas. 
 ```py
 globals().update(foo = lambda a: globals().update(b = a * 3) or (b if b % 4 else 5))
+# More about this "or" later...
 ```
 would be equivalent to
 ```py
@@ -147,7 +148,7 @@ print(class_instance.subclass_attr, class_instance.default_attr)
 
 ## Doing more than one thing:
 
-Due to the way Python—and most other programming languages—parse boolean statements, as long as each clause evaluates to `None` or `False`, the program will continue executing clauses. 
+Due to the way Python—and most other programming languages—parse boolean statements, as long as each clause evaluates to `None` or `False`, the program will continue executing clauses separated by `or`. 
 
 For Example:
 ```py
