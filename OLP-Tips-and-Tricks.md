@@ -231,7 +231,7 @@ primitives["while"](globals(), "a == b", "some_func()")
 ## Limited Debugging
 Python error messages, which are usually easy to follow, will become largely useless aside from telling you what kind of error you are encountering. Placing `print` statements at various points in the code can be helpful.
 
-PDB, the Python DeBugger can be used to some degree of effectiveness, by using
+[PDB, the Python DeBugger](https://docs.python.org/3/library/pdb.html) can be used to some degree of effectiveness, by using
 ```py
 import pdb
 import myolpfile
