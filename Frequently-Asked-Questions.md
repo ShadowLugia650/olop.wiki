@@ -12,3 +12,6 @@ Yes, but that's boring, and if you're just going to do that, there's no point do
 
 ## Is OLP viable for anything other than fun?
 No, not really. It's slower, less efficient, and less reliable than standard python due to the use of global variables and some of the primitives, and python is already a slow language. The lack of readability and difficulty of debugging don't help either.
+
+## My Error Codes are impossible to debug!
+Unfortunately, that's how it's going to be. Check out [this](https://github.com/ShadowLugia650/olop/wiki/OLP-Tips-and-Tricks#limited-debugging) for a few tips that may be helpful.
