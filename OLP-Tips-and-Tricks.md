@@ -229,7 +229,15 @@ primitives["while"](globals(), "a == b", "some_func()")
 ```
 
 ## Limited Debugging
-Python error messages, which are usually easy to follow, will become largely useless aside from telling you what kind of error you are encountering. The pdb Python debugger operates one line at a time, so that won't help a whole lot either, but may give you a bit more information than standard Python error messages. Placing `print` statments at various points in the code can be helpful.
+Python error messages, which are usually easy to follow, will become largely useless aside from telling you what kind of error you are encountering. Placing `print` statements at various points in the code can be helpful.
+
+PDB, the Python DeBugger can be used to some degree of effectiveness, by using
+```py
+import pdb
+import myolpfile
+pdb.run("myolpfile.mybuggyfunc()")
+```
+Then, using `s` to step through one "operation" at a time. However, it's still not *as* effective as normal python error messages.
 
 ## Building with Pyinstaller
 If you attempt to build with Pyinstaller normally, it likely will not find the package imports, since Pyinstaller uses static analysis, and does not find calls to `__import__`. As such, you'll need to do 
