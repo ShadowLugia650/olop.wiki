@@ -135,6 +135,8 @@ def foo(a):
         return 5
 ```
 
+A note on return values: Python evaluates `None or anything` = `anything`, so the first non-`None` and non-`False` value will be returned.
+
 ## Classes and Object Oriented Programming
 I personally am not a big fan of OOP, but I have added some inheritance functionality to `olp.primitives`.
 
