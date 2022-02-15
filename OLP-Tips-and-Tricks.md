@@ -167,6 +167,22 @@ class_instance = UnwrittenSubclass()
 print(class_instance.subclass_attr, class_instance.default_attr)
 ```
 
+### Modifying Existing Objects
+You can add lambda methods to existing classes by doing the following. So far I have not found a OLP way to use this, but it may be helpful.
+```py
+# Class defined in a non-olp import someimport.py
+class SomeClass:
+    def afunc(self):
+        dosomething()
+
+SomeClass.anotherfunc = lambda self: dosomethingelse()
+# I have tested the following, and none of them work:
+SomeClass.__dict__.update(anotherfunc = lambda self: dosomethingelse())
+# .__dict__ returns a mappingproxy, which doesn't have an update method. However, for some reason you can still assign to .__dict__ using indexing...
+globals().update(SomeClass.anotherfunc = lambda self: dosomethingelse())
+# globals cannot be used to update an attribute of something, since the attribute isn't a global variable. locals() can't be updated at all.
+```
+
 ## Recursion
 Since variables can only be used globally, recursion is particularly challenging. You may be able to use a global dictionary and track recursive call numbers, allowing you to access variables from within each recursive call (Again, lines added for readability):
 ```py
